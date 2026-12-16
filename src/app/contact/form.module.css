@@ -1,0 +1,225 @@
+.form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.intro {
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+.row {
+  display: grid;
+  gap: 1.5rem var(--gutter);
+}
+
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Form fields keep a visible edge: they are controls, not decoration. */
+.field input:not([type='file']),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #a7abaf;
+  border-radius: 0;
+  background: #fbfaf8;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition:
+    border-color var(--t-hover) ease,
+    background-color var(--t-hover) ease;
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231c1e21' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: right 0.9rem center;
+  background-size: 0.75rem auto;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .field input:not([type='file']):hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--ink);
+  }
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+  background-color: #fff;
+}
+
+/* As specific as the field rules above, and later, so an invalid field always shows it */
+.field :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: inset 3px 0 0 var(--error);
+}
+
+.file {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem;
+  border: 1px dashed #a7abaf;
+  background: #fbfaf8;
+  font-size: 1rem;
+}
+
+.file::file-selector-button {
+  margin-right: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .file::file-selector-button:hover {
+    background: var(--graphite-raised);
+  }
+}
+
+.hint {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.error {
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--error);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Out of the layout while empty, but still in the accessibility tree, so new notices are announced */
+.statusRegion:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.statusRegion:focus {
+  outline: none;
+}
+
+.notice {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  font-size: 1rem;
+}
+
+.notice[data-tone='warning'] {
+  background: var(--draft-bg);
+  color: var(--draft-ink);
+}
+
+.notice[data-tone='error'] {
+  background: #f6dcda;
+  color: #6f1a13;
+}
+
+.noticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.submitRow {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding-top: 0.5rem;
+}
+
+.privacy {
+  font-size: 1rem;
+  max-width: 52ch;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 700ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.success {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  background: var(--surface);
+}
+
+.success:focus {
+  outline: none;
+}
+
+.resultTitle {
+  font-size: var(--step-head);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}

@@ -1,0 +1,579 @@
+/* Shared layouts for the inner pages. One 12-column grid; text on the left, evidence on the right. */
+
+.flush {
+  padding-top: var(--section);
+}
+
+.stack {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.split {
+  display: grid;
+  gap: 1rem;
+}
+
+.splitText {
+  max-width: 52ch;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+
+  .split > :first-child {
+    grid-column: 1 / span 6;
+  }
+
+  .splitText {
+    grid-column: 8 / -1;
+  }
+}
+
+.drawingPanel {
+  /* A grid item: without this, the wide drawing on phones would stretch the page */
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  background: var(--paper);
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+}
+
+.drawingHint {
+  display: none;
+}
+
+/* On phones the long shaft keeps a readable size and scrolls sideways inside its panel */
+@media (max-width: 40rem) {
+  .drawingScroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .drawingScroll .drawing {
+    min-width: 44rem;
+  }
+
+  .drawingHint {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+}
+
+.notes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.75rem var(--gutter);
+}
+
+.notes li {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+
+
+.noteTitle {
+  font-size: var(--step-body);
+  font-weight: 600;
+}
+
+.noteTitle span {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 0.35rem;
+}
+
+/* Text column with an aside */
+.colText,
+.colTextRight {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.colText > p,
+.colTextRight > p {
+  max-width: 58ch;
+}
+
+.colText .lead,
+.colTextRight .lead {
+  max-width: 40ch;
+}
+
+.colAside,
+.colAsideLeft {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .colText {
+    grid-column: 1 / span 6;
+  }
+
+  .colAside {
+    grid-column: 8 / -1;
+    margin-top: 0;
+  }
+
+  .colAsideLeft {
+    grid-column: 1 / span 5;
+    margin-top: 0;
+    grid-row: 1;
+  }
+
+  .colTextRight {
+    grid-column: 7 / -1;
+    grid-row: 1;
+  }
+}
+
+/* A wide column for a table, with photographs beside it */
+.colWide {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.colWide > .lead {
+  max-width: 44ch;
+}
+
+.colNarrow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--gutter);
+  align-content: start;
+  margin-top: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .colWide {
+    grid-column: 1 / span 8;
+  }
+
+  .colNarrow {
+    grid-column: 9 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+}
+
+.asideTitle {
+  font-size: var(--step-body);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.list li::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.6em;
+  background: var(--ink);
+}
+
+.materialList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0 var(--gutter);
+  align-content: start;
+}
+
+.materialList li {
+  padding: 0.5rem 0;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.strongLink {
+  font-weight: 600;
+}
+
+.introNote {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+}
+
+.asideHeading {
+  margin: 2rem 0 0.75rem;
+}
+
+/* Component families */
+.families {
+  display: grid;
+  gap: var(--section);
+}
+
+.family {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.familyFigure {
+  margin: 0;
+  padding: clamp(1.25rem, 1rem + 2vw, 3rem);
+  background: var(--surface);
+}
+
+.familyFigure svg {
+  width: 100%;
+  height: auto;
+}
+
+.familyText {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.familyText h2 {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  font-stretch: var(--display-stretch);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.familyText p {
+  max-width: 52ch;
+}
+
+/* Scoped so it wins over the photo frame's own max-width whatever order the stylesheets load in */
+.familyText .familyPhoto {
+  max-width: 22rem;
+}
+
+.figureNote {
+  margin-top: 0.75rem;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+@media (min-width: 64rem) {
+  .family {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .familyMedia {
+    grid-column: 1 / span 7;
+  }
+
+  .familyText {
+    grid-column: 8 / -1;
+  }
+
+  .family:nth-child(even) .familyMedia {
+    grid-column: 6 / -1;
+    grid-row: 1;
+  }
+
+  .family:nth-child(even) .familyText {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+}
+
+/* People */
+.people {
+  display: grid;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.person {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 58ch;
+}
+
+.personName {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.personRole {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Product gallery */
+.gallery {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 2.5rem var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.galleryName {
+  margin-top: 0.9rem;
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.galleryNote {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Facts tables (company record, buildings) */
+.facts {
+  display: grid;
+  gap: 0;
+}
+
+.facts {
+  row-gap: 1.1rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 2fr) minmax(0, 5fr);
+  gap: 1rem;
+}
+
+/* On phones each label sits above its value, so long values such as the CIN stay on one line */
+@media (max-width: 30rem) {
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: var(--step-small);
+  padding-top: 0.2rem;
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.practices {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 2rem var(--gutter);
+}
+
+.practices h3 {
+  font-size: var(--step-lead);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+
+
+.photoRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--gutter);
+}
+
+/* Contact page */
+.contactGrid {
+  row-gap: 3rem;
+}
+
+.formCol {
+  grid-column: 1 / -1;
+}
+
+.contactAside {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 2.5rem;
+  align-content: start;
+}
+
+@media (min-width: 64rem) {
+  .formCol {
+    grid-column: 1 / span 7;
+  }
+
+  .contactAside {
+    grid-column: 9 / -1;
+  }
+}
+
+.asideBlock {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.asideBlock h2 {
+  font-size: var(--step-lead);
+  line-height: 1.2;
+}
+
+.asideBlock address {
+  font-style: normal;
+}
+
+/* CostMetrix: the one dark glass card on the page, so it is noticed without saying more. */
+.quoting {
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: var(--glass-radius);
+  overflow: clip;
+  color: var(--on-graphite);
+}
+
+.quoting p {
+  color: var(--on-graphite-muted);
+}
+
+/* A small card: dimmer light behind it, so it stays behind the words. */
+.asideBlock.quoting::before {
+  opacity: 0.5;
+}
+
+.travel {
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.travel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+}
+
+.travelName {
+  font-weight: 600;
+}
+
+.travelDistance {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.travelNote {
+  grid-column: 1 / -1;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.mapFrame {
+  margin: 0;
+  background: var(--paper);
+}
+
+.worldCol {
+  grid-column: 1 / -1;
+}
+
+.regionCol {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .worldCol {
+    grid-column: 1 / span 8;
+  }
+
+  .regionCol {
+    grid-column: 9 / -1;
+    margin-top: 0;
+  }
+}
+
+/* Prose (privacy notice) */
+.prose {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 68ch;
+}
+
+.prose h2 {
+  font-size: var(--step-lead);
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.proseAside {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  margin-bottom: 2rem;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+@media (min-width: 64rem) {
+  .prose {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .proseAside {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    margin-bottom: 0;
+  }
+}

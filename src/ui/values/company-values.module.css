@@ -1,0 +1,187 @@
+.section[data-tone='graphite'] {
+  --vmv-soft: var(--on-graphite-muted);
+  --vmv-guide: rgb(170 176 182 / 0.5);
+  --vmv-hole: var(--graphite);
+}
+
+.section[data-tone='paper'] {
+  --vmv-soft: var(--muted);
+  --vmv-guide: var(--steel);
+  --vmv-hole: var(--paper);
+}
+
+.title {
+  max-width: 18ch;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+/* Vision and mission */
+.pair {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.statement {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.9rem;
+  max-width: 36rem;
+}
+
+.statementText {
+  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+  font-stretch: var(--display-stretch);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* On graphite the statements and the values are glass panels over the lit field. */
+.section[data-tone='graphite'] .statement {
+  max-width: none;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.section[data-tone='graphite'] .values {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.points {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+  width: 100%;
+}
+
+.points div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.points dt {
+  font-weight: 600;
+}
+
+.points dd {
+  color: var(--vmv-soft);
+}
+
+@media (min-width: 64rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--gutter) * 3);
+  }
+}
+
+/* Values */
+.valuesTitle {
+  margin-top: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+  margin-bottom: 2rem;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 2.25rem var(--gutter);
+}
+
+.value {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.valueName {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.valueText {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--vmv-soft);
+}
+
+@media (min-width: 64rem) {
+  .values {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* The drawn symbols */
+.symbol {
+  display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+  overflow: visible;
+  color: currentColor;
+}
+
+.value .symbol {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+.symbol .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.symbol .thin {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.symbol .guide {
+  fill: none;
+  stroke: var(--vmv-guide);
+  stroke-width: 0.9;
+  stroke-dasharray: 7 2.5 1.5 2.5;
+}
+
+.symbol .accentFill {
+  fill: var(--brand-red);
+}
+
+.symbol .accentLine {
+  fill: none;
+  stroke: var(--brand-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.symbol .dot {
+  fill: currentColor;
+}
+
+.symbol .hole {
+  fill: var(--vmv-hole);
+}
+
+/* On phones each value reads as a row: symbol, then its words */
+@media (max-width: 40rem) {
+  .value {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .value .symbol {
+    width: 3rem;
+    height: 3rem;
+  }
+}

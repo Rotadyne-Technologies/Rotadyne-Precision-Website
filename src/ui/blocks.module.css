@@ -1,0 +1,318 @@
+/* Page intro */
+.intro {
+  row-gap: 1.25rem;
+  padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.introTitle {
+  grid-column: 1 / -1;
+  font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.25rem);
+  font-stretch: var(--display-stretch);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.introLead {
+  grid-column: 1 / -1;
+  max-width: 44ch;
+}
+
+.introAside {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 64rem) {
+  .introTitle {
+    grid-column: 1 / span 8;
+  }
+
+  .introLead {
+    grid-column: 1 / span 6;
+  }
+
+  .introAside {
+    grid-column: 9 / -1;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+
+.introFacts {
+  display: grid;
+  gap: 1rem;
+}
+
+.introFacts div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.introFacts dt,
+.jumpLabel {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.introFacts dd {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.jump {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.jump ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.jump a {
+  font-size: 1rem;
+}
+
+/* Certificate record */
+.certificate {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  color: var(--on-graphite);
+}
+
+.certificate[data-tone='paper'] {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.certificateTitle {
+  font-size: var(--step-body);
+  font-weight: 600;
+}
+
+.record {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.record div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 5fr);
+  gap: 1rem;
+}
+
+.record dt {
+  color: var(--on-graphite-muted);
+  font-size: var(--step-small);
+  padding-top: 0.15rem;
+}
+
+.certificate[data-tone='paper'] .record dt {
+  color: var(--muted);
+}
+
+.record dd {
+  overflow-wrap: anywhere;
+}
+
+.recordLink {
+  justify-self: start;
+  font-weight: 600;
+}
+
+/* Route card: a real table, so it keeps its rules */
+.tableWrap {
+  max-width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.9rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table thead th {
+  font-size: var(--step-small);
+  font-weight: 400;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table td:first-child {
+  width: 3.5rem;
+  color: var(--muted);
+}
+
+.table .num {
+  width: 5.5rem;
+  text-align: right;
+  padding-right: 0;
+}
+
+/* On phones each operation becomes a short labelled block. */
+@media (max-width: 40rem) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: auto;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table caption {
+    display: block;
+  }
+
+  .table tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .table th,
+  .table td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+
+  .table tbody th {
+    font-size: var(--step-lead);
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+
+  .table td:first-child {
+    width: auto;
+  }
+
+  .table .num {
+    width: auto;
+    text-align: left;
+  }
+
+  /* "Op. 10" reads as one label */
+  .table td:first-child::before {
+    display: inline;
+    margin-right: 0.4em;
+  }
+}
+
+/* Closing band */
+.bandGrid {
+  row-gap: 1.5rem;
+}
+
+.bandTitle {
+  grid-column: 1 / -1;
+}
+
+.bandBody {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 38rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.bandActions {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.bandDirect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: var(--on-graphite);
+}
+
+@media (min-width: 64rem) {
+  .bandTitle {
+    grid-column: 1 / span 6;
+  }
+
+  .bandBody {
+    grid-column: 8 / -1;
+  }
+}
+
+/* Figures: the value large, its label beneath */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 2.25rem var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.figures dt {
+  max-width: 26ch;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.figures dd {
+  font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.6rem);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+:global(.on-graphite) .figures div {
+  border-top-color: var(--on-graphite);
+}
+
+:global(.on-graphite) .figures dt {
+  color: var(--on-graphite-muted);
+}

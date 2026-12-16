@@ -1,0 +1,92 @@
+.world,
+.region {
+  display: block;
+  width: 100%;
+  height: auto;
+  --map-label: 23px;
+}
+
+.region {
+  --map-label: 20px;
+}
+
+.land {
+  fill: var(--surface-strong);
+}
+
+.sea {
+  fill: var(--steel);
+  font-family: var(--font-sans);
+  font-size: var(--map-label);
+  letter-spacing: 0.08em;
+}
+
+.route {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.head {
+  fill: var(--ink);
+}
+
+.customer {
+  fill: var(--ink);
+}
+
+.works {
+  fill: var(--brand-red);
+}
+
+.worksRing {
+  fill: none;
+  stroke: var(--brand-red);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.airport {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--map-label);
+}
+
+.labelStrong {
+  font-weight: 600;
+}
+
+.scale {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.scaleAlt {
+  fill: var(--ink);
+}
+
+.scaleText {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+  font-size: calc(var(--map-label) * 0.85);
+}
+
+@media (max-width: 40rem) {
+  .world {
+    --map-label: 40px;
+  }
+
+  .region {
+    --map-label: 26px;
+  }
+}

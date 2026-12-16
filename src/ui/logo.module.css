@@ -1,0 +1,18 @@
+.logo {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+}
+
+.frame {
+  fill: transparent;
+  stroke: var(--brand-red);
+}
+
+.logo[data-plate] .frame {
+  fill: var(--paper);
+}
+
+.letters {
+  fill: var(--brand-red);
+}

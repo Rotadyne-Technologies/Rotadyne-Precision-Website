@@ -1,0 +1,622 @@
+/*
+ * Rotadyne Precision Engineering
+ * Layout: one 12-column grid on tight outer margins; full-bleed colour fields
+ * (paper, surface, graphite) separate chapters, never lines or shadows.
+ */
+:root {
+  /* Colour: warm white paper, graphite ink, steel grey, one accent: Rotadyne red */
+  --paper: #f3f2ee;
+  --surface: #e7e6e1;
+  --surface-strong: #dcdbd5;
+  --ink: #1c1e21;
+  --muted: #545a61;
+  --steel: #8b9197;
+  --rule: #c5c7c4;
+  --graphite: #202326;
+  --graphite-raised: #2a2e32;
+  --on-graphite: #ecebe6;
+  --on-graphite-muted: #aab0b6;
+  --brand-red: #e3232b;
+  --accent: #d8222a;
+  --accent-strong: #b51b22;
+  --accent-ink: #ffffff;
+  --focus: #1c1e21;
+  --focus-on-graphite: #ecebe6;
+  --draft-bg: #f1e4bd;
+  --draft-ink: #4d3c0c;
+  --error: #a3261b;
+  --success: #1f6b3f;
+
+  /* Liquid glass, for the dark chapters only */
+  --tube: 214 226 236; /* the works' fluorescent tubes, a cool white */
+  --ember: 227 35 43; /* Rotadyne red */
+  --glass-fill: rgb(255 255 255 / 0.065);
+  --glass-tint: rgb(32 35 38 / 0.42); /* graphite under the fill, so text keeps its contrast over bright light */
+  --glass-blur: 18px;
+  --glass-radius: 1.5rem;
+
+  /* Type: Archivo, one family; width axis used for display lines */
+  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(2.75rem, 1.35rem + 4.6vw, 5.5rem);
+  --display-stretch: 106%;
+
+  /* Space */
+  --margin: clamp(1rem, 2.6vw, 2.5rem);
+  --gutter: clamp(0.75rem, 1.6vw, 1.5rem);
+  --section: clamp(4.5rem, 2.2rem + 8vw, 10rem);
+  --stack: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --page-max: 1680px;
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --t-press: 140ms;
+  --t-hover: 180ms;
+  --t-ui: 240ms;
+  --t-reveal: 800ms;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-body);
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  text-wrap: balance;
+  hyphens: none;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.on-graphite :focus-visible {
+  outline-color: var(--focus-on-graphite);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: max(var(--margin), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--margin), env(safe-area-inset-right, 0px));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.field-surface {
+  background: var(--surface);
+}
+
+.field-graphite {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--graphite);
+  color: var(--on-graphite);
+}
+
+/* ---------- Liquid glass ----------
+ * The dark chapters are smoked glass. Behind them, out of focus, hang rows of the works' own
+ * ceiling tubes, drifting slowly as if the camera were walking the shop floor; a red lamp glows
+ * low in one corner. Content sits on glass panels that blur and bend that light and catch it
+ * along their rims. Light chapters stay flat paper.
+ */
+@property --gx {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 22%;
+}
+
+@property --gy {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: -12%;
+}
+
+.field-graphite::before,
+.glass-stage::before {
+  content: '';
+  position: absolute;
+  inset: -14% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22rem 1.6rem at 12% 18%, rgb(var(--tube) / 0.4), transparent),
+    radial-gradient(ellipse 22rem 1.6rem at 42% 14%, rgb(var(--tube) / 0.34), transparent),
+    radial-gradient(ellipse 22rem 1.6rem at 72% 10%, rgb(var(--tube) / 0.28), transparent),
+    radial-gradient(ellipse 25rem 1.9rem at 18% 46%, rgb(var(--tube) / 0.26), transparent),
+    radial-gradient(ellipse 25rem 1.9rem at 54% 40%, rgb(var(--tube) / 0.22), transparent),
+    radial-gradient(ellipse 25rem 1.9rem at 90% 34%, rgb(var(--tube) / 0.18), transparent),
+    radial-gradient(ellipse 28% 20% at 88% 82%, rgb(var(--ember) / 0.24), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+  rotate: -7deg;
+}
+
+/* Every other chapter sees the room from the other side, so neighbours do not repeat. */
+[data-light='b']::before {
+  scale: -1 1;
+  rotate: 7deg;
+}
+
+[data-light='c']::before {
+  scale: 1 -1;
+  rotate: 5deg;
+}
+
+/* A glass panel: tinted, frosted, lit along its rim, floating a little above the field. */
+.glass {
+  position: relative;
+  border-radius: var(--glass-radius);
+  background: linear-gradient(var(--glass-fill), var(--glass-fill)), var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.08);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.08);
+  transition:
+    --gx 700ms var(--ease-out),
+    --gy 700ms var(--ease-out);
+}
+
+/* The rim catches the light: brightest at the top left, a second glint at the bottom right. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.6),
+    rgb(255 255 255 / 0.1) 28%,
+    rgb(255 255 255 / 0.03) 58%,
+    rgb(255 255 255 / 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The light on the surface, which follows the pointer across the glass. */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(30rem circle at var(--gx) var(--gy), rgb(255 255 255 / 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+/* A dark stage that is itself a slab of glass: the light behind, a gloss across the top. */
+.glass-stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--graphite);
+}
+
+.glass-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0) 34%);
+}
+
+/* The light drifts on desktop only: every glass panel above it is re-blurred each frame, which
+   costs battery on phones, where the still glass looks the same. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .field-graphite::before,
+  .glass-stage::before {
+    animation: tubes-drift 44s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes tubes-drift {
+  from {
+    translate: -3% -1%;
+  }
+
+  to {
+    translate: 3% 1.5%;
+  }
+}
+
+/* Without a frosted backdrop, or for people who ask for less transparency: solid raised panels. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--graphite-raised);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--graphite-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .field-graphite::before,
+  .glass-stage::before {
+    display: none;
+  }
+}
+
+@media print {
+  .field-graphite::before,
+  .glass-stage::before,
+  .glass::after,
+  .glass-stage::after {
+    display: none;
+  }
+}
+
+/* Type */
+.display {
+  font-size: var(--step-display);
+  font-stretch: var(--display-stretch);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  font-weight: 400;
+}
+
+.head {
+  font-size: var(--step-head);
+  font-stretch: var(--display-stretch);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: 1.38;
+  letter-spacing: -0.006em;
+}
+
+.small {
+  font-size: var(--step-small);
+  line-height: 1.45;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Buttons: square corners, one fill */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.7rem 1.35rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--t-hover) ease,
+    transform var(--t-press) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--accent-strong);
+  }
+}
+
+.button[disabled],
+.button[aria-disabled='true'] {
+  cursor: progress;
+  background: var(--accent-strong);
+}
+
+.button--quiet {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button--quiet:hover {
+    background: #000;
+  }
+}
+
+/* Drawing text (SVG user units, scaled with the drawing) */
+.dw-label {
+  font-family: var(--font-sans);
+  font-size: var(--dw-label, 11px);
+  letter-spacing: 0.01em;
+}
+
+.dw-label--strong {
+  font-weight: 600;
+}
+
+.dw-short {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .dw-long {
+    display: none;
+  }
+
+  .dw-short {
+    display: inline;
+  }
+}
+
+.dw-balloon-text {
+  font-family: var(--font-sans);
+  font-size: var(--dw-balloon, 10px);
+  font-weight: 600;
+}
+
+/* Scroll reveals: only below-the-fold elements are held back (see RevealObserver). Screen only, so print shows everything. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  [data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 900ms var(--ease-expo);
+    transition-delay: calc(var(--reveal-i, 0) * 80ms);
+  }
+}
+
+html[data-menu-open] {
+  overflow: hidden;
+}
+
+/* Page transitions: page content fades between routes; the header stays put */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: 140ms var(--ease-exit) both vt-fade-out;
+}
+
+::view-transition-new(.page-in) {
+  animation: 320ms var(--ease-out) 60ms both vt-fade-in;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Draft notes: visible markers for content Rotadyne still has to supply */
+.draft {
+  display: block;
+  max-width: 72ch;
+  padding: 0.85rem 1rem;
+  background: var(--draft-bg);
+  color: var(--draft-ink);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.draft strong {
+  font-weight: 600;
+}
+
+/* Skip link: visible only when focused */
+.skip-link {
+  position: absolute;
+  left: max(var(--margin), env(safe-area-inset-left, 0px));
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--t-ui) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+main:focus {
+  outline: none;
+}

@@ -49,12 +49,10 @@ describe('CloudFront viewer request', () => {
     assert.equal(servedAs('/robots.txt'), '/robots.txt')
   })
 
-  it('sends www to the bare domain, keeping the path and query', () => {
-    assert.equal(redirectOf('/', 'www.rotadyneprecision.com'), 'https://rotadyneprecision.com/')
-    assert.equal(
-      redirectOf('/contact', 'WWW.rotadyneprecision.com', { part: { value: 'shaft' } }),
-      'https://rotadyneprecision.com/contact?part=shaft',
-    )
+  it('serves www and the bare domain alike', () => {
+    const www = visit('/contact', 'www.rotadyneprecision.com')
+    assert.ok(!('statusCode' in www), 'www should be served, not redirected')
+    assert.equal(www.uri, '/contact.html')
   })
 
   it('drops a trailing slash', () => {

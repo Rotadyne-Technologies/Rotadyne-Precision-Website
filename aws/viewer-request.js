@@ -1,7 +1,8 @@
 // CloudFront Function (viewer request, runtime cloudfront-js-2.0) for the website on AWS.
 // scripts/build-aws.mjs copies this file into the site template (aws/site.yml); tests run it as is.
 //
-// 1. www.<domain> goes to <domain>.
+// 1. www.<domain> and <domain> are both served. (While the domain's DNS stays at Squarespace,
+//    Squarespace forwards the bare domain to www.)
 // 2. Addresses of the previous rotadynetools.com site go to the nearest new page
 //    (the same map as deploy/cpanel/.htaccess and next.config.ts).
 // 3. /about/ goes to /about.
@@ -52,11 +53,8 @@ function redirect(location) {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- CloudFront calls handler by name
 function handler(event) {
   var request = event.request
-  var host = request.headers.host ? request.headers.host.value.toLowerCase() : ''
   var uri = request.uri
   var query = queryString(request.querystring || {})
-
-  if (host.indexOf('www.') === 0) return redirect('https://' + host.slice(4) + uri + query)
 
   for (var i = 0; i < LEGACY.length; i++) {
     if (LEGACY[i][0].test(uri)) {

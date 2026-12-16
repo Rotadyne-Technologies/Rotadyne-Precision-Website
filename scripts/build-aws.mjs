@@ -11,7 +11,40 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { crc32, deflateRawSync } from 'node:zlib'
 import { build } from 'esbuild'
+
+/** A zip holding one file, written here so the build needs no `zip` program (Windows has none). */
+function writeSingleFileZip(file, name, data) {
+  const nameBytes = Buffer.from(name)
+  const packed = deflateRawSync(data)
+  const crc = crc32(data)
+  const local = Buffer.alloc(30)
+  local.writeUInt32LE(0x04034b50, 0)
+  local.writeUInt16LE(20, 4) // version needed
+  local.writeUInt16LE(0x0800, 6) // UTF-8 names
+  local.writeUInt16LE(8, 8) // deflate
+  local.writeUInt16LE(0x0021, 12) // date: 1980-01-01
+  local.writeUInt32LE(crc >>> 0, 14)
+  local.writeUInt32LE(packed.length, 18)
+  local.writeUInt32LE(data.length, 22)
+  local.writeUInt16LE(nameBytes.length, 26)
+  const central = Buffer.alloc(46)
+  central.writeUInt32LE(0x02014b50, 0)
+  central.writeUInt16LE(0x031e, 4) // made by: Unix, 3.0
+  local.copy(central, 6, 4, 30) // version needed ... name length, same as the local header
+  central.writeUInt32LE(0o100644 * 65536, 38) // regular file, rw-r--r--
+  const body = Buffer.concat([local, nameBytes, packed])
+  central.writeUInt32LE(0, 42) // local header at offset 0
+  const directory = Buffer.concat([central, nameBytes])
+  const end = Buffer.alloc(22)
+  end.writeUInt32LE(0x06054b50, 0)
+  end.writeUInt16LE(1, 8)
+  end.writeUInt16LE(1, 10)
+  end.writeUInt32LE(directory.length, 12)
+  end.writeUInt32LE(body.length, 16)
+  writeFileSync(file, Buffer.concat([body, directory, end]))
+}
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const out = path.join(root, 'out')
@@ -55,7 +88,7 @@ await build({
   legalComments: 'none',
   logLevel: 'warning',
 })
-execFileSync('zip', ['-qj', path.join(dist, 'enquiry.zip'), path.join(dist, 'enquiry/index.js')])
+writeSingleFileZip(path.join(dist, 'enquiry.zip'), 'index.js', readFileSync(path.join(dist, 'enquiry/index.js')))
 
 // 3. The site template, with the CloudFront Function's code in place of its placeholder
 const template = readFileSync(path.join(root, 'aws/site.yml'), 'utf8')

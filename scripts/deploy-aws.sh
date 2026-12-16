@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # Publishes the website on AWS. Run by .github/workflows/deploy-aws.yml after `npm run build:aws`,
-# with AWS credentials in the environment. Safe to run again: each step updates what is there.
+# or by hand from a computer that is signed in to AWS (`aws configure`): then no key is stored in
+# GitHub. Safe to run again: each step updates what is there.
+#
+#   npm run build:aws && bash scripts/deploy-aws.sh
+#
+# DNS kept at Squarespace instead (no Route 53 zone): skip steps 1-3 and add the records there by hand.
+#
+#   SITE_URL=https://www.rotadyneprecision.com npm run build:aws
+#   EXTERNAL_DNS=1 CERTIFICATE_ARN=<issued us-east-1 certificate, or empty> bash scripts/deploy-aws.sh
 #
 #   1. DNS zone (Route 53)                     stack rotadyne-dns          us-east-1
 #   2. Stops here until the domain uses the zone's name servers (set once at the registrar)
@@ -32,6 +40,10 @@ for file in out/index.html dist/aws/enquiry.zip dist/aws/site.yml; do
   [ -f "$file" ] || { echo "$file is missing: run npm run build:aws first." >&2; exit 1; }
 done
 
+if [ "${EXTERNAL_DNS:-}" = 1 ]; then
+  ZONE_ID=''
+  CERTIFICATE="${CERTIFICATE_ARN:-}"
+else
 # 1. DNS zone
 deploy us-east-1 "$PREFIX-dns" aws/dns.yml --parameter-overrides "DomainName=$DOMAIN"
 ZONE_ID=$(output us-east-1 "$PREFIX-dns" ZoneId)
@@ -41,7 +53,9 @@ NAME_SERVERS=$(output us-east-1 "$PREFIX-dns" NameServers)
 #    shows a change within minutes, unlike DNS caches.
 normalise() { tr '[:upper:]' '[:lower:]' | sed 's/\.$//' | sort; }
 want=$(tr ',' '\n' <<<"$NAME_SERVERS" | normalise)
-have=$(curl -fsS "https://rdap.verisign.com/${DOMAIN##*.}/v1/domain/$DOMAIN" | jq -r '.nameservers[]?.ldhName' | normalise || true)
+have=$(curl -fsS "https://rdap.verisign.com/${DOMAIN##*.}/v1/domain/$DOMAIN" \
+  | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const n of JSON.parse(s).nameservers||[])console.log(n.ldhName)})' \
+  | normalise || true)
 if [ "$want" != "$have" ]; then
   note "## One step left: point $DOMAIN at AWS"
   note ""
@@ -60,6 +74,7 @@ echo "$DOMAIN uses the AWS name servers."
 # 3. Certificate (waits until AWS has checked the domain and issued it)
 deploy us-east-1 "$PREFIX-certificate" aws/certificate.yml --parameter-overrides "DomainName=$DOMAIN" "ZoneId=$ZONE_ID"
 CERTIFICATE=$(output us-east-1 "$PREFIX-certificate" CertificateArn)
+fi
 
 # 4. Site, enquiry form and DNS records
 deploy "$SITE_REGION" "$PREFIX-site" dist/aws/site.yml --capabilities CAPABILITY_IAM \

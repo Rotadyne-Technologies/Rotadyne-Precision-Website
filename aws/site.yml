@@ -10,10 +10,16 @@ Parameters:
     Default: rotadyneprecision.com
   ZoneId:
     Type: String
-    Description: The Route 53 zone from the rotadyne-dns stack.
+    Default: ''
+    Description: >-
+      The Route 53 zone from the rotadyne-dns stack. Empty while the domain's DNS stays at
+      Squarespace: the records are then added there by hand.
   CertificateArn:
     Type: String
-    Description: The us-east-1 certificate from the rotadyne-certificate stack.
+    Default: ''
+    Description: >-
+      The us-east-1 certificate for the domain and www. Empty to publish on the cloudfront.net
+      address only, until the certificate is issued.
   EnquiryEmail:
     Type: String
     Default: info@rotadynetools.com
@@ -21,6 +27,10 @@ Parameters:
   EnquiryFromName:
     Type: String
     Default: Rotadyne Website
+
+Conditions:
+  UseRoute53: !Not [!Equals [!Ref ZoneId, '']]
+  HasCertificate: !Not [!Equals [!Ref CertificateArn, '']]
 
 Resources:
   # ---------- The site ----------
@@ -110,13 +120,16 @@ Resources:
       DistributionConfig:
         Comment: !Sub 'Rotadyne website (${DomainName})'
         Enabled: true
-        Aliases:
-          - !Ref DomainName
-          - !Sub 'www.${DomainName}'
-        ViewerCertificate:
-          AcmCertificateArn: !Ref CertificateArn
-          SslSupportMethod: sni-only
-          MinimumProtocolVersion: TLSv1.2_2021
+        Aliases: !If
+          - HasCertificate
+          - [!Ref DomainName, !Sub 'www.${DomainName}']
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - HasCertificate
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: PriceClass_All
@@ -174,6 +187,7 @@ Resources:
 
   DnsRecords:
     Type: AWS::Route53::RecordSetGroup
+    Condition: UseRoute53
     Properties:
       HostedZoneId: !Ref ZoneId
       RecordSets:

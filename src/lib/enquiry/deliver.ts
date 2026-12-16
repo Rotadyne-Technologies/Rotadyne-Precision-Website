@@ -31,7 +31,8 @@ export function deliveryConfig(env: NodeJS.ProcessEnv = process.env): DeliveryCo
 
 export type Attachment = { filename: string; contentType: string; bytes: Uint8Array }
 
-export type StoredDrawing = { pathname: string; link?: string }
+/** `where` names the storage in the email; it defaults to the Vercel Blob store. */
+export type StoredDrawing = { pathname: string; link?: string; where?: string }
 
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
@@ -62,10 +63,11 @@ export function composeEmail(
     ],
   ]
   const notes = fields.notes || 'None'
+  const where = stored?.where ?? 'the Vercel Blob store'
   const linkLine = stored?.link
     ? `Download link for the stored drawing (expires in 30 days): ${stored.link}`
     : stored
-      ? `Stored drawing: ${stored.pathname} (open it from the Vercel Blob store).`
+      ? `Stored drawing: ${stored.pathname} (open it from ${where}).`
       : ''
 
   const text = [
@@ -90,7 +92,7 @@ ${rows.map(([k, v]) => `<tr><td style="color:#545a61;vertical-align:top">${escap
 <p style="color:#545a61;margin-bottom:4px">Notes</p>
 <p style="white-space:pre-wrap;margin-top:0">${escapeHtml(notes)}</p>
 ${stored?.link ? `<p><a href="${escapeHtml(stored.link)}">Download the stored drawing</a> (link expires in 30 days)</p>` : ''}
-${stored && !stored.link ? `<p>Stored drawing: ${escapeHtml(stored.pathname)} (open it from the Vercel Blob store).</p>` : ''}
+${stored && !stored.link ? `<p>Stored drawing: ${escapeHtml(stored.pathname)} (open it from ${escapeHtml(where)}).</p>` : ''}
 <p style="color:#545a61">Reply to this email to answer the enquirer directly.</p>
 </body></html>`
 

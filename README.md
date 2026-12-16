@@ -2,7 +2,8 @@
 
 Marketing website and enquiry form for Rotadyne Precision Engineering Private Limited, Miraj.
 Built with Next.js 16 (App Router), React 19 and TypeScript, styled with plain CSS Modules.
-Ready to deploy on Vercel; **not yet deployed**.
+Set up to publish on AWS at **https://rotadyneprecision.com** (see "Publishing on AWS"); the cPanel and
+Vercel versions below remain available.
 
 Pages: Home, Capabilities, Components, Facility & Quality, About, Careers, Request a Quote (`/contact`),
 Privacy notice. Careers is linked from the footer and from About; it says there are no job listings
@@ -96,9 +97,48 @@ email attachments, which is enough to run the form.
   enforcing a strict quota. For a hard limit, add a **Vercel Firewall** rate-limit rule for `POST`
   requests to `/contact` (for example 10 per minute per IP).
 
+## Publishing on AWS (rotadyneprecision.com)
+
+The GitHub Actions workflow **Deploy to AWS** (`.github/workflows/deploy-aws.yml`) publishes the site on
+every push to `main`, or on demand (Actions → Deploy to AWS → Run workflow). It builds with
+`npm run build:aws` and publishes with `scripts/deploy-aws.sh`.
+
+| Part | On AWS | Defined in |
+| --- | --- | --- |
+| Pages | Private S3 bucket behind CloudFront, HTTPS only | `aws/site.yml` |
+| HTTPS certificate | Certificate Manager (us-east-1); renews itself | `aws/certificate.yml` |
+| DNS | Route 53 zone for the domain, with its records | `aws/dns.yml`, `aws/site.yml` |
+| Addresses | CloudFront Function: www goes to the bare domain, old rotadynetools.com addresses go to the new pages, `/about` serves `about.html` | `aws/viewer-request.js` |
+| Enquiry form | Lambda function at `/api/enquiry`, in Mumbai (ap-south-1) | `aws/enquiry/` |
+
+**The enquiry form** applies the same checks as the other versions, with the same code (the rate limit
+is kept in DynamoDB). It emails each enquiry **from and to info@rotadynetools.com** through Amazon SES,
+with the enquirer as reply-to and the drawing attached, and keeps a private copy in an S3 bucket
+(`enquiries/<month>/<reference>/`). Rotadyne's email stays on rotadynetools.com; rotadyneprecision.com
+sends no email, and its SPF and DMARC records say so.
+
+First publication:
+
+1. In AWS, create an access key for an IAM user (not the root account) with AdministratorAccess, and
+   save it in GitHub as the repository secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
+   (Settings → Secrets and variables → Actions).
+2. Run the workflow. The first run creates the DNS zone and lists its four name servers in the run's
+   summary.
+3. At Squarespace, set the domain's name servers to those four (Domains → rotadyneprecision.com → DNS →
+   Domain nameservers → Use custom nameservers).
+4. Run the workflow again. It issues the certificate, creates the site and publishes the pages; the
+   first time takes about 15 to 30 minutes.
+5. AWS emails info@rotadynetools.com a link to confirm the address. Click it once. Until then the form
+   offers to send the enquiry by email instead.
+
+New AWS accounts can send email only to confirmed addresses (the SES "sandbox"). Enquiries go only to
+info@rotadynetools.com, which step 5 confirms, so nothing more is needed. Running costs are about
+US$1 a month at this site's traffic: US$0.50 for the Route 53 zone, and the rest mostly within AWS's
+free allowances.
+
 ## Deploying to Vercel
 
-The site is published on cPanel (see the next section). Vercel remains an option:
+The site is published on AWS (see above). Vercel remains an option:
 
 Deployment has **not** been done; it needs Rotadyne's go-ahead.
 
@@ -258,8 +298,10 @@ src/ui/live-photo/  the moving-photograph engine (WebGL) and its canvas
 src/ui/glass/       the light that follows the pointer on liquid glass
 src/ui/film/        the grinding film frame and its animated drawing
 src/ui/values/      vision, mission and values, with their symbols
-tests/              unit tests for the enquiry form (node --test)
-scripts/            map data generator, cPanel build (build-cpanel.mjs)
+tests/              unit tests for the enquiry form and the AWS pieces (node --test)
+scripts/            map data generator, cPanel build, AWS build and publishing
+aws/                AWS templates (DNS, certificate, site), CloudFront Function, enquiry Lambda
+.github/workflows/  the Deploy to AWS workflow
 deploy/cpanel/      enquiry.php, .htaccess and .user.ini for the cPanel build
 assets/fonts/       Archivo files used to draw the social preview image
 ```

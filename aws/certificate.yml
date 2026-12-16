@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Rotadyne website - the HTTPS certificate for the domain and www (AWS Certificate Manager).
+  Deploy in us-east-1, where CloudFront reads certificates. AWS adds the validation records to the
+  zone itself and renews the certificate automatically.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: rotadyneprecision.com
+  ZoneId:
+    Type: String
+    Description: The Route 53 zone from the rotadyne-dns stack.
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      SubjectAlternativeNames:
+        - !Sub 'www.${DomainName}'
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref ZoneId
+        - DomainName: !Sub 'www.${DomainName}'
+          HostedZoneId: !Ref ZoneId
+
+Outputs:
+  CertificateArn:
+    Value: !Ref Certificate

@@ -12,5 +12,6 @@ next-env.d.ts
 .taste-skill/
 qa/
 /out/
+/dist/
 /rotadyne-cpanel.zip
 /.taste-skill/

@@ -2,12 +2,15 @@ import type { NextConfig } from 'next'
 import { withBotId } from 'botid/next/config'
 
 /**
- * Two ways to run the site:
+ * Three ways to run the site:
  * - Vercel (default): a Next.js server, the enquiry form as a Server Action, image optimisation.
  * - cPanel (DEPLOY_TARGET=cpanel, see `npm run build:cpanel`): plain files for any Apache host.
  *   The form posts to enquiry.php instead; .htaccess takes over redirects and headers.
+ * - AWS (DEPLOY_TARGET=aws, see `npm run build:aws`): the same plain files, served by CloudFront
+ *   from S3. The form posts to /api/enquiry (a Lambda function); a CloudFront Function takes over
+ *   redirects and clean addresses (aws/viewer-request.js).
  */
-const cpanel = process.env.DEPLOY_TARGET === 'cpanel'
+const staticExport = process.env.DEPLOY_TARGET === 'cpanel' || process.env.DEPLOY_TARGET === 'aws'
 
 // Security headers for every route. Vercel adds HSTS on its own domains.
 const securityHeaders = [
@@ -67,7 +70,7 @@ const vercelConfig: NextConfig = {
   },
 }
 
-const cpanelConfig: NextConfig = {
+const staticConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   output: 'export',
@@ -75,10 +78,10 @@ const cpanelConfig: NextConfig = {
   images: { unoptimized: true },
   pageExtensions: ['tsx', 'ts'],
   turbopack: {
-    // The form sends to enquiry.php rather than to a Server Action.
+    // The form sends to enquiry.php (cPanel) or /api/enquiry (AWS) rather than to a Server Action.
     resolveAlias: { '@/app/contact/submit': './src/app/contact/submit.static.ts' },
   },
 }
 
 // withBotId adds the rewrites Vercel BotID needs for its client challenge.
-export default cpanel ? cpanelConfig : withBotId(vercelConfig)
+export default staticExport ? staticConfig : withBotId(vercelConfig)

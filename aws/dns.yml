@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Rotadyne website - the DNS zone for the website's domain (Route 53). After the first deployment,
+  enter the zone's four name servers at the domain's registrar (Squarespace).
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: rotadyneprecision.com
+
+Resources:
+  Zone:
+    Type: AWS::Route53::HostedZone
+    # Kept if the stack is ever deleted: a new zone would get new name servers.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Rotadyne website (stack rotadyne-dns)
+
+Outputs:
+  ZoneId:
+    Value: !Ref Zone
+  NameServers:
+    Value: !Join [',', !GetAtt Zone.NameServers]

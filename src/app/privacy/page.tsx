@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
+/** The AWS build (scripts/build-aws.mjs) sets this; the hosting details below differ by host. */
+const onAws = process.env.NEXT_PUBLIC_DEPLOY_TARGET === 'aws'
+
 const parts = [
   { id: 'who', title: 'Who we are' },
   { id: 'collect', title: 'What we collect' },
@@ -75,6 +78,20 @@ export default function PrivacyPage() {
               </p>
 
               <h2 id="handling">How it is handled</h2>
+              {onAws ? (
+                <ul>
+                  <li>The website is hosted on Amazon Web Services (AWS).</li>
+                  <li>Your enquiry is sent to our inbox by email through Amazon Simple Email Service, part of AWS.</li>
+                  <li>
+                    A copy of your enquiry, and the drawing if you attach one, is kept in private AWS storage in Mumbai,
+                    India, that only Rotadyne can open. It is never published.
+                  </li>
+                  <li>
+                    To keep automated spam out, the form checks how quickly it was filled in and how many enquiries
+                    come from one connection.
+                  </li>
+                </ul>
+              ) : (
               <ul>
                 <li>The website is hosted by Vercel.</li>
                 <li>Your enquiry is sent to our inbox by email through Resend, an email delivery service.</li>
@@ -87,6 +104,7 @@ export default function PrivacyPage() {
                   come from one connection, and uses Vercel BotID, which tells people from automated programs.
                 </li>
               </ul>
+              )}
 
               <h2 id="keeping">How long we keep it</h2>
               <p>We keep enquiries for as long as we need them to answer you and to keep business records.</p>

@@ -1,0 +1,73 @@
+name: Deploy to AWS
+
+# Publishes the website at https://rotadyneprecision.com on every push to main, or on demand
+# (Actions → Deploy to AWS → Run workflow). Needs the repository secrets AWS_ACCESS_KEY_ID and
+# AWS_SECRET_ACCESS_KEY (Settings → Secrets and variables → Actions). See scripts/deploy-aws.sh.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DOMAIN: rotadyneprecision.com
+      SITE_REGION: ap-south-1
+    steps:
+      - name: Check that the AWS key is saved in GitHub
+        id: keys
+        env:
+          KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          SECRET_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -n "$KEY_ID" ] && [ -n "$SECRET_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            message="Nothing was published: the AWS key is not saved in GitHub yet. Add AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY under Settings → Secrets and variables → Actions, then run this workflow again (Actions → Deploy to AWS → Run workflow)."
+            echo "::warning::$message"
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.keys.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v6
+        if: steps.keys.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: steps.keys.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.keys.outputs.ready == 'true'
+        run: npm run build:aws
+
+      - name: Check
+        if: steps.keys.outputs.ready == 'true'
+        run: npm run check
+
+      - uses: aws-actions/configure-aws-credentials@v5
+        if: steps.keys.outputs.ready == 'true'
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.SITE_REGION }}
+
+      - name: Publish
+        if: steps.keys.outputs.ready == 'true'
+        run: bash scripts/deploy-aws.sh

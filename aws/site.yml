@@ -293,7 +293,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       Description: Rotadyne website enquiry form (aws/enquiry/)
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Architectures: [arm64]
       Handler: index.handler
       MemorySize: 256

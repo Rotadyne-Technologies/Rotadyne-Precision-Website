@@ -79,7 +79,7 @@ await build({
   outfile: path.join(dist, 'enquiry/index.js'),
   bundle: true,
   platform: 'node',
-  target: 'node22',
+  target: 'node24',
   format: 'cjs',
   // server-only is an empty module under this condition, as on the Next.js server.
   conditions: ['react-server'],

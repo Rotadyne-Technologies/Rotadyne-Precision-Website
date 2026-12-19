@@ -11,6 +11,11 @@
   background: var(--graphite);
 }
 
+/* A film is shown whole, at its own 16:9 shape, so the words in it are not cut off. */
+.screen:has(> video) {
+  aspect-ratio: 16 / 9;
+}
+
 .video {
   display: block;
   width: 100%;

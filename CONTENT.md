@@ -94,7 +94,6 @@ Still wanted:
 
 | Where | What |
 | --- | --- |
-| Home | A film of angular CNC grinding at the works: 10 to 20 seconds, landscape, MP4, no sound needed. An animated drawing stands in for it until then. README.md explains how to add it |
 | Every page | Full-size originals of the presentation photographs. Those taken from the PDF are small (most are under 1,000 pixels wide) and look soft on large screens |
 | Inspection facilities | The metallurgical lab photo is the revised one from the December 2026 check; a new photo taken in daylight would look better |
 

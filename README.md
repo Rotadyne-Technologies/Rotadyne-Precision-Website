@@ -255,8 +255,9 @@ pass in front of what is behind them, with a fine film grain. Each one is the ph
 
 ## Adding the grinding film
 
-The home page has a frame for a film of angular CNC grinding. Until there is one, it shows an
-animated drawing of the operation (`src/ui/film/angular-grinding.tsx`).
+The home page shows a film of angular CNC grinding (`public/videos/angular-grinding.mp4`, with its
+still `angular-grinding.jpg`). Without a film it falls back to an animated drawing of the operation
+(`src/ui/film/angular-grinding.tsx`). To replace the film:
 
 1. Export a short clip: 10 to 20 seconds, landscape (about 5:3 or 16:9), H.264 MP4, no sound, under
    about 8 MB. It plays muted and on a loop, so a clip that starts and ends on a similar frame works

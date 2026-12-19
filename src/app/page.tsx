@@ -23,8 +23,9 @@ export const metadata: Metadata = {
 
 const machineCount = (name: string) => machines.find((m) => m.name.startsWith(name))?.count
 
-/** Set the path of the angular grinding film here once it is in /public/videos. */
-const GRINDING_FILM: string | undefined = undefined
+/** The angular grinding film (1280 × 720, 12 s, muted loop) and its still, in /public/videos. */
+const GRINDING_FILM: string | undefined = '/videos/angular-grinding.mp4'
+const GRINDING_POSTER = '/videos/angular-grinding.jpg'
 
 export default function HomePage() {
   const builtIn = new Date().getFullYear()
@@ -165,10 +166,11 @@ export default function HomePage() {
             <div className={s.grindingFilm} data-reveal>
               <VideoSlot
                 src={GRINDING_FILM}
+                poster={GRINDING_POSTER}
                 label="angular grinding"
                 caption={
                   GRINDING_FILM
-                    ? 'Angular CNC grinding at the works in Miraj.'
+                    ? 'Angular plunge grinding between centres, with in-process gauging of all three ground diameters.'
                     : 'Illustration of an angular plunge: the wheel grinds the diameter and the shoulder face together, and the gauge reads the diameter down to size.'
                 }
               >

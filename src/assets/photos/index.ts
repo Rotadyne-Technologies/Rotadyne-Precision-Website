@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image'
 import type { PhotoKey } from '@/lib/content'
 import grinder from './grinder.jpg'
+import labMetallurgical from './lab-metallurgical.jpg'
 import officeBuilding from './office-building.jpg'
 import partBldc from './part-bldc.jpg'
 import partEngineShaft from './part-engine-shaft.jpg'
@@ -45,6 +46,7 @@ export const photos: Record<PhotoKey, StaticImageData> = {
   qualityContracer,
   qualityLab,
   qualityArea,
+  labMetallurgical,
   officeBuilding,
   partEngineShaft,
   partFuelConnector,

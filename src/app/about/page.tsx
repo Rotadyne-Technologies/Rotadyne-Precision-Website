@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { depths, photos } from '@/assets/photos'
 import { directors, responsibility } from '@/lib/content'
-import { certification, company, formatAddress, supply, yearsSinceEstablished } from '@/lib/site'
+import { certification, company, formatAddress, supply } from '@/lib/site'
 import { EnquiryBand, IntroFacts, PageIntro } from '@/ui/blocks'
 import { RegionMap, WorldSupplyMap } from '@/ui/map/supply-map'
 import { PageTransition } from '@/ui/page-transition'
 import { PhotoSlot } from '@/ui/photo-slot'
 import { CompanyValues } from '@/ui/values/company-values'
+import { YearsSince } from '@/ui/current-year'
 import s from '../inner.module.css'
 
 export const metadata: Metadata = {
@@ -21,22 +22,24 @@ const list = (items: readonly string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : (items[0] ?? '')
 
 export default function AboutPage() {
-  const years = yearsSinceEstablished()
+  const builtIn = new Date().getFullYear()
   return (
     <PageTransition>
       <main id="main" tabIndex={-1}>
         <PageIntro
           title="About Rotadyne"
-          lead={`A precision engineering company in Miraj, established in ${company.establishedYear} and part of the ${company.group}: ${years} years of making parts to drawing.`}
+          lead={
+            <>
+              A precision engineering company in Miraj, established in {company.establishedYear} and part of the{' '}
+              {company.group}: <YearsSince builtIn={builtIn} /> years of making parts to drawing.
+            </>
+          }
           aside={
             <IntroFacts
               facts={[
                 { label: 'Established', value: `${company.establishedYear}, in Miraj` },
-                { label: 'People', value: `${company.people.min} to ${company.people.max}` },
-                {
-                  label: 'Supplies',
-                  value: `${list([...supply.india.map((x) => x.place), ...supply.export.map((x) => x.place)])}`,
-                },
+                { label: 'People', value: company.people },
+                { label: 'Supplies', value: 'India and abroad' },
               ]}
             />
           }
@@ -92,8 +95,31 @@ export default function AboutPage() {
                 <dd>{company.founder}</dd>
               </div>
               <div data-reveal style={{ ['--reveal-i' as string]: 7 }}>
-                <dt>Works</dt>
-                <dd>{formatAddress()}</dd>
+                <dt>Works, Unit 1</dt>
+                <dd>
+                  {formatAddress()}{' '}
+                  <a className="link" href={company.mapsUrl} target="_blank" rel="noopener noreferrer">
+                    Map<span className="sr-only"> of Unit 1 (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
+              <div data-reveal style={{ ['--reveal-i' as string]: 8 }}>
+                <dt>Works, Unit 2</dt>
+                <dd>
+                  {company.unit2.lines.join(', ')}{' '}
+                  <a className="link" href={company.unit2.mapsUrl} target="_blank" rel="noopener noreferrer">
+                    Map<span className="sr-only"> of Unit 2 (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
+              <div data-reveal style={{ ['--reveal-i' as string]: 9 }}>
+                <dt>Business development office</dt>
+                <dd>
+                  {company.businessOffice.lines.join(', ')}{' '}
+                  <a className="link" href={company.businessOffice.mapsUrl} target="_blank" rel="noopener noreferrer">
+                    Map<span className="sr-only"> of the Pune office (opens in a new tab)</span>
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
@@ -144,11 +170,10 @@ export default function AboutPage() {
           <div className="wrap grid">
             <div className={s.colTextRight} data-reveal>
               <h2 id="people-title" className="head">
-                People
+                Leadership
               </h2>
               <p>
-                Between {company.people.min} and {company.people.max} people work at Rotadyne, including 12 quality
-                inspectors, two development engineers and five shift supervisors. Job openings are listed on the{' '}
+                {company.people} people work at Rotadyne. Job openings are listed on the{' '}
                 <Link href="/careers" className="link">
                   Careers
                 </Link>{' '}

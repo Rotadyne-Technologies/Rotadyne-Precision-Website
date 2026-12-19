@@ -39,26 +39,31 @@ export function RouteShaft({ className, tone = 'light' }: { className?: string; 
     hobbing: { at: m.spline, side: 'a' },
     milling: { at: m.keyway, side: 'a' },
     grinding: { at: m.journalB, side: 'b' },
-    inspection: { at: m.crossHole + 70, side: 'b' },
   }
-  const annotations: Annotation[] = operations.map((op, index) => {
+  // Each balloon carries its operation number (Op 10 to Op 50), as on the route card. Inspection is an
+  // activity, not a feature of the shaft, so it has no balloon.
+  const annotations: Annotation[] = operations.flatMap((op, index) => {
+    if (op.feature === 'inspection') return []
     const spot = at[op.feature] ?? { at: 0, side: 'a' as const }
-    return {
-      kind: 'balloon',
-      at: spot.at,
-      side: spot.side,
-      shift: spot.shift,
-      number: String(index + 1),
-      label: `${index + 1}: ${op.name}`,
-      href: `#${op.id}`,
-      feature: op.feature,
-      reach: 70,
-    }
+    const number = String((index + 1) * 10)
+    return [
+      {
+        kind: 'balloon' as const,
+        at: spot.at,
+        side: spot.side,
+        shift: spot.shift,
+        number,
+        label: `Op ${number}: ${op.name}`,
+        href: `#${op.id}`,
+        feature: op.feature,
+        reach: 70,
+      },
+    ]
   })
   return (
     <PartDrawing
       id="route-shaft"
-      title="Drawing of a stepped engine shaft. Numbered balloons mark the feature each operation produces."
+      title="Drawing of a stepped engine shaft. Balloons carry the operation number of the feature each operation produces."
       profile={engineShaft}
       tone={tone}
       interactive

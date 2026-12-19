@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import { certification, company, siteUrl } from '@/lib/site'
+import { ActionBar } from '@/ui/action-bar'
 import { GlassLight } from '@/ui/glass/glass'
 import { MotionController } from '@/ui/motion-controller'
 import { RevealObserver } from '@/ui/reveal-observer'
@@ -65,6 +66,35 @@ const organisation = {
     postalCode: company.address.postalCode,
     addressCountry: company.address.countryCode,
   },
+  location: [
+    {
+      '@type': 'Place',
+      name: 'Works, Unit 2',
+      hasMap: company.unit2.mapsUrl,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: company.unit2.street,
+        addressLocality: company.unit2.locality,
+        addressRegion: company.address.region,
+        postalCode: company.unit2.postalCode,
+        addressCountry: company.address.countryCode,
+      },
+    },
+    {
+      '@type': 'Place',
+      name: 'Business development office',
+      hasMap: company.businessOffice.mapsUrl,
+      telephone: company.businessOffice.phones.map((p) => p.e164),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: company.businessOffice.street,
+        addressLocality: company.businessOffice.city,
+        addressRegion: company.address.region,
+        postalCode: company.businessOffice.postalCode,
+        addressCountry: company.address.countryCode,
+      },
+    },
+  ],
   hasCredential: [certification.primary.standard, ...certification.also.map((c) => c.standard)].map((name) => ({
     '@type': 'EducationalOccupationalCredential',
     credentialCategory: 'certification',
@@ -83,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {children}
         <SiteFooter />
+        <ActionBar />
         <RevealObserver />
         <MotionController />
         <GlassLight />

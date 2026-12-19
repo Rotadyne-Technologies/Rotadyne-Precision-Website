@@ -4,7 +4,7 @@
  * company presentation of September 2026.
  */
 
-import { company } from './site'
+import { company, machineFigures } from './site'
 
 export type FeatureKey = 'centres' | 'turning' | 'hobbing' | 'milling' | 'grinding' | 'inspection'
 
@@ -52,7 +52,7 @@ export const operations: readonly Operation[] = [
     name: 'Milling and drilling',
     machines: 'Vertical machining centres and drilling machines',
     makes: 'Keyways, flats, slots and cross holes',
-    note: 'Fixtures and jigs for these set-ups are made in the in-house tool room.',
+    note: 'Keyways, flats and cross holes are located from the same centres, so they line up with the turned and ground diameters.',
   },
   {
     id: 'op-grinding',
@@ -82,6 +82,7 @@ export type PhotoKey =
   | 'qualityContracer'
   | 'qualityLab'
   | 'qualityArea'
+  | 'labMetallurgical'
   | 'officeBuilding'
   | 'partEngineShaft'
   | 'partFuelConnector'
@@ -143,7 +144,7 @@ export const componentFamilies: readonly ComponentFamily[] = [
       '54-tooth internal broaching in a 10 mm bore',
       'Fine threads such as M14 × 0.5',
       '0.5 mm cross knurling',
-      'Hard black anodising and chemical nickel plating',
+      'Hard black anodising and chemical nickel plating, through approved partners',
     ],
     photo: 'partMicroscope',
     photoAlt: 'Precision components in stainless steel, black anodised aluminium and brass',
@@ -153,10 +154,10 @@ export const componentFamilies: readonly ComponentFamily[] = [
     name: 'Machined components and subassemblies',
     summary: 'Aluminium suspension parts and subassemblies, machined castings, flanges and plates.',
     detail:
-      'Aluminium parts are machined on 4th-axis VMCs, anodised and put together on our own assembly line. Castings, flanges and plates are machined in CI, SG iron and steel.',
+      'Aluminium parts are machined on 4th-axis VMCs, anodised through approved surface-treatment partners, and assembled on Rotadyne’s own assembly line. Castings, flanges and plates are machined in CI, SG iron and steel.',
     features: [
       '4th-axis VMC machining',
-      'Anodising and black anodising',
+      'Anodising and black anodising, through approved partners',
       'In-house assembly line',
       'Machined CI and SG iron castings',
     ],
@@ -205,11 +206,11 @@ export type Machine = { name: string; capacity: string; count?: number }
 
 /** The machining facilities listed in the company presentation. */
 export const machines: readonly Machine[] = [
-  { name: 'CNC turning centres', capacity: 'Turning up to Ø 343 mm (13.5 in), 508 mm (20 in) long', count: 18 },
+  { name: 'CNC turning centres', capacity: 'Turning up to Ø 343 mm (13.5 in), 508 mm (20 in) long', count: machineFigures.cncTurning },
   {
-    name: 'Vertical machining centres, 5 with a 4th axis',
+    name: 'Vertical machining centres, with 4th-axis work',
     capacity: 'Table 889 × 610 mm; travel 813 × 457 × 508 mm',
-    count: 9,
+    count: machineFigures.vmc,
   },
   {
     name: 'CNC 3-axis cylindrical grinders, with in-process gauging',
@@ -227,10 +228,11 @@ export const machines: readonly Machine[] = [
   { name: 'Deep-hole drilling machine', capacity: 'Holes Ø 2 to 8 mm in parts up to 400 mm long', count: 1 },
   { name: 'Internal broaching machine', capacity: 'Internal splines and teeth', count: 1 },
   { name: 'Milling machines', capacity: 'Table traverse 610 × 305 mm', count: 3 },
-  { name: 'Flat and slot milling machines, built in-house', capacity: 'Special-purpose, for shaft families', count: 2 },
+  { name: 'Flat and slot milling machines', capacity: 'Special-purpose, for shaft families', count: 2 },
   { name: 'Centre lathes', capacity: 'Various sizes', count: 6 },
   { name: 'Radial and pillar drilling machines', capacity: 'Various capacities', count: 4 },
   { name: 'Band saws', capacity: 'Various capacities', count: 3 },
+  { name: 'Automatic facing and centring machines', capacity: 'Both shaft ends faced and centre-drilled' },
 ]
 
 export const processes = [
@@ -242,7 +244,10 @@ export const processes = [
   'Threading, knurling and honing',
 ] as const
 
-/** Heat treatment and finishes parts are supplied with, as listed in the company presentation. */
+/**
+ * Heat treatment and finishes parts are supplied with, as listed in the company presentation.
+ * They are done by approved suppliers, not in-house (December 2026 review).
+ */
 export const finishes = [
   'Annealing and normalising',
   'Toughening',
@@ -254,42 +259,48 @@ export const finishes = [
   'Anodising',
 ] as const
 
-/** Inspection and testing facilities listed in the company presentation. */
-export const inspection = {
-  measuring: [
-    { name: 'Coordinate measuring machine', detail: 'Coord3 Ares, 700 × 700 × 500 mm, Renishaw MH20i probe head' },
-    { name: 'Contour measuring machine', detail: 'Mitutoyo Contracer CV-2400' },
-    { name: 'Vision measuring machines', detail: 'Two, automatic 3-axis' },
-    { name: 'Shadow projector', detail: '20×, with a computer interface' },
-    { name: 'Surface roughness testers', detail: 'Two Mitutoyo, including radius finish' },
-    { name: 'Height masters', detail: 'Electronica 2D' },
-    { name: 'Air gauges', detail: '0.0005 mm least count' },
-    { name: 'Hardness tester', detail: '' },
-  ],
-  testing: [
-    { name: 'Magnetic particle crack detection', detail: 'Two Magnaflux machines, with demagnetising' },
-    { name: 'Cleanliness testing', detail: 'Millipore testing, with ultrasonic washing' },
-    { name: 'Part marking', detail: 'Two laser marking machines and a pneumatic marker' },
-  ],
-  gauges: [
-    'Granite surface plates',
-    'Slip gauge sets and angle plates',
-    'Bench centres and sine bar',
-    'Height gauges and comparators',
-    'Vernier calipers and micrometers',
-    'Dial indicators and dial bore gauges',
-    'Carbide snap and plug gauges',
-    'Thread plug and ring gauges',
-  ],
-} as const
+/** Inspection and testing equipment in use (December 2026 review). */
+export const inspection: readonly { name: string; detail: string }[] = [
+  { name: 'CMM', detail: 'Coord3 Ares, 700 × 700 × 500 mm, Renishaw MH20i' },
+  { name: 'Contour measuring', detail: 'Mitutoyo Contracer CV-2100 M' },
+  { name: 'Vision measuring', detail: 'Two, automatic 3-axis' },
+  { name: 'Shadow projector', detail: '20×, with a computer interface' },
+  { name: 'Surface roughness', detail: 'Skidded and skidless (Mitutoyo)' },
+  { name: 'Height masters', detail: 'Electronica 2D' },
+  { name: 'Air gauges', detail: '0.0005 mm least count' },
+  { name: 'Hardness', detail: 'Superficial hardness tester' },
+  { name: 'Crack detection', detail: 'Two Magnaflux machines, with demagnetising' },
+  { name: 'Cleanliness', detail: 'In-house Millipore testing lab, with ultrasonic cleaning' },
+  { name: 'Metallurgical', detail: 'In-house lab: micro-Vickers hardness tester, microscope, mould making machine' },
+  { name: 'Part marking', detail: 'Two laser markers and a pneumatic marker' },
+]
 
-/** Reports that can travel with the parts. */
-export const reports = [
-  'Chemical, physical and mechanical properties',
-  'Microstructure',
-  'Crack testing',
-  'Dimensional inspection',
-  'Radioactivity and fumigation, for export',
+/** The two in-house labs, shown side by side on Inspection facilities. */
+export const labs = [
+  {
+    id: 'metallurgical',
+    name: 'Metallurgical testing lab',
+    text: 'Micro-Vickers hardness tester, microscope and mould making machine, for microstructure and case-depth checks.',
+  },
+  {
+    id: 'millipore',
+    name: 'Millipore testing lab',
+    text: 'Component cleanliness testing by filtration and weighing, with ultrasonic cleaning.',
+  },
+] as const
+
+/** What a new buyer can expect, from enquiry to series supply. */
+export const supplyRoute = [
+  {
+    title: 'Enquiry and drawing',
+    text: 'Send the drawing, material and annual quantity. Drawings are kept confidential, and we sign an NDA on request.',
+  },
+  {
+    title: 'Feasibility and quote',
+    text: 'Engineering reviews the process route and tolerances, then quotes by email.',
+  },
+  { title: 'Samples and approval', text: 'Samples with full dimensional and material reports, PPAP where required.' },
+  { title: 'Series supply', text: 'Batch production with in-process SPC and two checks before every dispatch.' },
 ] as const
 
 /** The works in Miraj, from the company presentation. */
@@ -300,7 +311,7 @@ export const works: readonly { label: string; value: string }[] = [
     label: 'Company land',
     value: '170,000 sq ft, with five more factory buildings of 10,000 sq ft each ready for expansion',
   },
-  { label: 'People', value: `${company.people.min} to ${company.people.max}, including 12 quality inspectors` },
+  { label: 'People', value: company.people },
 ]
 
 export type ValueKey = 'integrity' | 'inclusion' | 'proactive' | 'improvement' | 'teamwork'

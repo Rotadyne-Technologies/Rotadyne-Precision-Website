@@ -14,8 +14,10 @@ var LEGACY = [
   [/^\/(?:rfq|request-a-quote|address)(?:\.php|\.html)?\/?$/i, '/contact'],
   [/^\/career(?:\.php|\.html)?\/?$/i, '/careers'],
   [/^\/(?:company_profile|profile|corporate|organizational_chart|client|safety)(?:\.php|\.html)?\/?$/i, '/about'],
-  [/^\/(?:infrastructure|certification|qty_engineering_plant|qty_automotive_plant)(?:\.php|\.html)?\/?$/i, '/quality'],
-  [/^\/(?:infa_engineering_plant|infa_automotive_plant)(?:\.php|\.html)?\/?$/i, '/capabilities'],
+  [/^\/(?:certification|qty_engineering_plant|qty_automotive_plant)(?:\.php|\.html)?\/?$/i, '/inspection-facilities'],
+  [/^\/(?:infrastructure|infa_engineering_plant|infa_automotive_plant)(?:\.php|\.html)?\/?$/i, '/machining-facilities'],
+  // Facility & Quality was split into two pages in December 2026.
+  [/^\/quality(?:\.html)?\/?$/i, '/inspection-facilities'],
   [/^\/enginecomponents(?:\.php|\.html)?\/?$/i, '/components#engine-shafts'],
   [/^\/fuelinjectorparts(?:\.php|\.html)?\/?$/i, '/components#fuel-injection'],
   [/^\/microscope(?:\.php|\.html)?\/?$/i, '/components#turned'],

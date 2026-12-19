@@ -27,6 +27,9 @@ export default function ContactPage() {
         <section className="section" aria-label="Enquiry form and contact details" style={{ paddingTop: 0 }}>
           <div className={`wrap grid ${s.contactGrid}`}>
             <div className={s.formCol}>
+              <p className={s.confidential}>
+                <strong>Confidential.</strong> Drawings are used only for quoting, and we sign your NDA on request.
+              </p>
               <EnquiryForm />
             </div>
 
@@ -44,16 +47,8 @@ export default function ContactPage() {
                 <Draft>add office hours and the name of the person who answers enquiries.</Draft>
               </div>
 
-              <div className={`${s.asideBlock} ${s.quoting} glass-stage on-graphite`} data-light="c">
-                <h2>Quoting with CostMetrix</h2>
-                <p>Our RFQs and quotes are moving to CostMetrix.</p>
-                <a className="link" href="https://costmetrix.ai/" target="_blank" rel="noopener">
-                  costmetrix.ai<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-
               <div className={s.asideBlock}>
-                <h2>The works</h2>
+                <h2>Works, Unit 1</h2>
                 <address>
                   {a.street}
                   <br />
@@ -62,6 +57,21 @@ export default function ContactPage() {
                   {a.region}, {a.country}
                 </address>
                 <a className="link" href={company.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+
+              <div className={s.asideBlock}>
+                <h2>Works, Unit 2</h2>
+                <address>
+                  {company.unit2.lines.map((line, i) => (
+                    <span key={line}>
+                      {line}
+                      {i < company.unit2.lines.length - 1 ? <br /> : null}
+                    </span>
+                  ))}
+                </address>
+                <a className="link" href={company.unit2.mapsUrl} target="_blank" rel="noopener noreferrer">
                   Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
@@ -81,6 +91,9 @@ export default function ContactPage() {
                     {p.display}
                   </a>
                 ))}
+                <a className="link" href={company.businessOffice.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
 
               <div className={s.asideBlock}>

@@ -63,7 +63,10 @@ describe('CloudFront viewer request', () => {
   it('sends the old site’s addresses to the nearest new page', () => {
     assert.equal(redirectOf('/career'), '/careers')
     assert.equal(redirectOf('/career.php'), '/careers')
-    assert.equal(redirectOf('/Qty_Engineering_Plant'), '/quality')
+    assert.equal(redirectOf('/Qty_Engineering_Plant'), '/inspection-facilities')
+    assert.equal(redirectOf('/Infa_Automotive_Plant'), '/machining-facilities')
+    assert.equal(redirectOf('/quality'), '/inspection-facilities')
+    assert.equal(redirectOf('/quality/'), '/inspection-facilities')
     assert.equal(redirectOf('/company_profile.html'), '/about')
     assert.equal(redirectOf('/rfq'), '/contact')
     assert.equal(redirectOf('/enginecomponents.php', undefined, { a: { value: '1' } }), '/components?a=1#engine-shafts')

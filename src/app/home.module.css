@@ -98,11 +98,22 @@
   --dw-balloon: 8px;
 }
 
-.stageDrawing {
+.stagePhoto {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Shown only in 2027, Rotadyne's 60th year. */
+.anniversary {
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--accent-strong);
 }
 
 .stageCaption {
@@ -163,10 +174,13 @@
     right: max(var(--margin), env(safe-area-inset-right, 0px));
     left: auto;
     bottom: clamp(1.25rem, 3vh, 2rem);
-    max-width: min(26ch, 34%);
-    padding: 0;
+    max-width: min(30ch, 40%);
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.3rem;
     text-align: right;
-    color: var(--on-graphite-muted);
+    /* On the photograph: light text on a dark, translucent label, so it reads over any part of the picture. */
+    color: #fff;
+    background: rgba(20, 22, 26, 0.66);
   }
 }
 
@@ -283,8 +297,6 @@
   letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  /* A range such as 100–150 stays on one line. */
-  white-space: nowrap;
 }
 
 @media (min-width: 64rem) {
@@ -396,17 +408,17 @@
   color: inherit;
 }
 
-.familyDrawing {
+.familyPhoto {
   order: -1;
+  position: relative;
   display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: var(--surface);
-  padding: 1.25rem;
 }
 
-.familyDrawing svg {
-  width: 100%;
-  height: auto;
-  max-height: 10rem;
+.familyImage {
+  object-fit: cover;
 }
 
 .familyName {
@@ -448,15 +460,9 @@
     grid-column: 6 / span 3;
   }
 
-  .familyDrawing {
+  .familyPhoto {
     order: 0;
     grid-column: 9 / -1;
-    padding: 0.75rem 1rem;
-    background: transparent;
-  }
-
-  .familyDrawing svg {
-    max-height: 8rem;
   }
 }
 
@@ -777,4 +783,54 @@
     grid-column: 8 / -1;
     padding-top: 0.75rem;
   }
+}
+
+/* ---------- Industries served ---------- */
+.industriesLead {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.industryList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.industryList li {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+/* ---------- From enquiry to series supply ---------- */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 2rem var(--gutter);
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--accent);
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.stepNumber {
+  font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stepTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
 }

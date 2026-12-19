@@ -125,3 +125,34 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Unit 1, Unit 2 and the Pune office, side by side across the full width of the block. */
+.works {
+  grid-column: 1 / -1;
+}
+
+.cell dd.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+}
+
+.places > div {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.place {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 60rem) {
+  .cell dd.places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

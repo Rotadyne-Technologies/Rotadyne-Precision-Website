@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { certification, company, navigation, primaryAction } from '@/lib/site'
+import { certification, company, navigationPages, primaryAction } from '@/lib/site'
+import { CurrentYear } from './current-year'
 import { Wordmark } from './wordmark'
 import styles from './site-footer.module.css'
 
@@ -17,18 +18,13 @@ export function SiteFooter() {
           </Link>
           <nav aria-label="Footer" className={styles.nav}>
             <ul>
-              {navigation.map((item) => (
+              {navigationPages.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={styles.navLink}>
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/careers" className={styles.navLink}>
-                  Careers
-                </Link>
-              </li>
               <li>
                 <Link href={primaryAction.href} className={styles.navLink}>
                   {primaryAction.label}
@@ -40,18 +36,49 @@ export function SiteFooter() {
 
         <dl className={`${styles.block} glass`}>
           <div className={`${styles.cell} ${styles.works}`}>
-            <dt>Works</dt>
-            <dd>
-              <address>
-                {a.street}
-                <br />
-                {a.locality} {a.postalCode}, {a.district} district
-                <br />
-                {a.region}, {a.country}
-              </address>
-              <a className={styles.inline} href={company.mapsUrl} rel="noopener noreferrer" target="_blank">
-                Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
-              </a>
+            <dt>Works and office</dt>
+            <dd className={styles.places}>
+              <div>
+                <h3 className={styles.place}>Works, Unit 1</h3>
+                <address>
+                  {a.street}
+                  <br />
+                  {a.locality} {a.postalCode}, {a.district} district
+                  <br />
+                  {a.region}, {a.country}
+                </address>
+                <a className={styles.inline} href={company.mapsUrl} rel="noopener noreferrer" target="_blank">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <div>
+                <h3 className={styles.place}>Works, Unit 2</h3>
+                <address>
+                  {company.unit2.lines.map((line, i) => (
+                    <span key={line}>
+                      {line}
+                      {i < company.unit2.lines.length - 1 ? <br /> : null}
+                    </span>
+                  ))}
+                </address>
+                <a className={styles.inline} href={company.unit2.mapsUrl} rel="noopener noreferrer" target="_blank">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <div>
+                <h3 className={styles.place}>Business development office</h3>
+                <address>
+                  {company.businessOffice.lines.map((line, i) => (
+                    <span key={line}>
+                      {line}
+                      {i < company.businessOffice.lines.length - 1 ? <br /> : null}
+                    </span>
+                  ))}
+                </address>
+                <a className={styles.inline} href={company.businessOffice.mapsUrl} rel="noopener noreferrer" target="_blank">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </dd>
           </div>
           <div className={styles.cell}>
@@ -102,7 +129,7 @@ export function SiteFooter() {
 
         <div className={styles.base}>
           <p className="tabular">
-            © {year} <span translate="no">{company.legalNameShort}</span>
+            © <CurrentYear builtIn={year} /> <span translate="no">{company.legalNameShort}</span>
           </p>
           <Link href="/privacy" className={styles.navLink}>
             Privacy notice

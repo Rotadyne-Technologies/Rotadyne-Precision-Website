@@ -459,23 +459,6 @@
   font-style: normal;
 }
 
-/* CostMetrix: the one dark glass card on the page, so it is noticed without saying more. */
-.quoting {
-  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  border-radius: var(--glass-radius);
-  overflow: clip;
-  color: var(--on-graphite);
-}
-
-.quoting p {
-  color: var(--on-graphite-muted);
-}
-
-/* A small card: dimmer light behind it, so it stays behind the words. */
-.asideBlock.quoting::before {
-  opacity: 0.5;
-}
-
 .travel {
   list-style: none;
   display: grid;
@@ -576,4 +559,47 @@
     top: calc(var(--header-h) + 1.5rem);
     margin-bottom: 0;
   }
+}
+
+/* Inspection facilities: the two in-house labs, side by side */
+.labs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 2.5rem var(--gutter);
+}
+
+.labs li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.labPhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: var(--surface);
+  margin-bottom: 0.5rem;
+}
+
+.labImage {
+  object-fit: cover;
+}
+
+.labName {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Request a quote: the confidentiality line above the form */
+.confidential {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: 0.5rem;
+  max-width: 60ch;
 }

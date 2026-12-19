@@ -1,0 +1,29 @@
+.places {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--gutter);
+}
+
+.place {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+.place address {
+  font-style: normal;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.name {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+}

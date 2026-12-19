@@ -620,3 +620,16 @@ html[data-menu-open] {
 main:focus {
   outline: none;
 }
+
+/* Phones: room at the end of every page, so the call and quote bar never covers the footer. */
+@media (max-width: 63.99rem) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media print {
+  body {
+    padding-bottom: 0;
+  }
+}

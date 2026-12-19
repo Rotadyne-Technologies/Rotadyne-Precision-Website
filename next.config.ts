@@ -51,12 +51,16 @@ const vercelConfig: NextConfig = {
         destination: '/about',
         permanent: true,
       })),
-      ...['infrastructure', 'certification', 'Qty_Engineering_Plant', 'Qty_Automotive_Plant'].map((p) => ({
+      ...['certification', 'Qty_Engineering_Plant', 'Qty_Automotive_Plant', 'quality'].map((p) => ({
         source: `/${p}`,
-        destination: '/quality',
+        destination: '/inspection-facilities',
         permanent: true,
       })),
-      ...['Infa_Engineering_Plant', 'Infa_Automotive_Plant'].map((p) => ({ source: `/${p}`, destination: '/capabilities', permanent: true })),
+      ...['infrastructure', 'Infa_Engineering_Plant', 'Infa_Automotive_Plant'].map((p) => ({
+        source: `/${p}`,
+        destination: '/machining-facilities',
+        permanent: true,
+      })),
       { source: '/enginecomponents', destination: '/components#engine-shafts', permanent: true },
       { source: '/fuelinjectorparts', destination: '/components#fuel-injection', permanent: true },
       { source: '/mIcroscope', destination: '/components#turned', permanent: true },

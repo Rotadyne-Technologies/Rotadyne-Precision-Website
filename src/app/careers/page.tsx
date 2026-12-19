@@ -26,7 +26,7 @@ export default function CareersPage() {
             <IntroFacts
               facts={[
                 { label: 'Location', value: `${a.locality}, ${a.district} district, ${a.region}` },
-                { label: 'People', value: `${company.people.min} to ${company.people.max}` },
+                { label: 'People', value: company.people },
                 { label: 'Established', value: String(company.establishedYear) },
               ]}
             />
@@ -40,8 +40,7 @@ export default function CareersPage() {
                 Working at Rotadyne
               </h2>
               <p>
-                Between {company.people.min} and {company.people.max} people work at Rotadyne in {a.locality},
-                including 12 quality inspectors, two development engineers and five shift supervisors.
+                {company.people} people work at Rotadyne, at two units in {a.locality}.
               </p>
               <Draft>say whether Rotadyne accepts CVs while nothing is listed, and where to send them.</Draft>
               <Link href="/about" className={`link ${s.strongLink}`}>

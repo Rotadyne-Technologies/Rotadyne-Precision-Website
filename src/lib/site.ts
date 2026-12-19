@@ -29,8 +29,8 @@ export const company = {
   incorporatedYear: 1968,
   founder: 'Govind Marathe',
   group: 'Marathe Group of Companies',
-  /** People at the works, given as a range rather than an exact number. */
-  people: { min: 100, max: 150 },
+  /** People at Rotadyne, as Rotadyne gives it (December 2026 review). */
+  people: 'Around 200',
   address: {
     street: 'Plot Nos. 1–4, Govindraoji Marathe Industrial Estate',
     locality: 'Miraj',
@@ -45,10 +45,25 @@ export const company = {
     { display: '+91 233 221 1551', e164: '+912332211551' },
   ],
   email: 'info@rotadynetools.com',
+  /** The second works, added in the December 2026 review. */
+  unit2: {
+    lines: ['Plot No. B-3, MIDC Miraj', 'Sangli 416410', 'Maharashtra, India'],
+    street: 'Plot No. B-3, MIDC Miraj',
+    locality: 'Miraj',
+    postalCode: '416410',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Rotadyne Precision Engineering, Plot No. B-3, MIDC Miraj, Sangli 416410'),
+  },
   /** Business development office, from the company presentation. */
   businessOffice: {
     city: 'Pune',
     lines: ['726/3, near Awale Petrol Pump', 'Warje (Malwadi), Pune 411058', 'Maharashtra, India'],
+    street: '726/3, near Awale Petrol Pump, Warje (Malwadi)',
+    postalCode: '411058',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('726/3, near Awale Petrol Pump, Warje Malwadi, Pune 411058'),
     phones: [
       { display: '+91 73919 66440', e164: '+917391966440' },
       { display: '+91 95271 46300', e164: '+919527146300' },
@@ -85,12 +100,38 @@ export const materials = [
 /** Sectors named on the company's current website. */
 export const sectors = ['Automotive', 'Industrial', 'Marine'] as const
 
-export const navigation = [
+export type NavItem = {
+  href: string
+  label: string
+  /** Pages shown in a small menu under this item; href is then the first of them. */
+  children?: readonly { href: string; label: string; note: string }[]
+}
+
+export const facilities = [
+  {
+    href: '/machining-facilities',
+    label: 'Machining facilities',
+    note: 'Machines, the shop floor, the subassembly line and both units',
+  },
+  {
+    href: '/inspection-facilities',
+    label: 'Inspection facilities',
+    note: 'IATF 16949 certificate, inspection equipment and our own labs',
+  },
+] as const
+
+export const navigation: readonly NavItem[] = [
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/components', label: 'Components' },
-  { href: '/quality', label: 'Facility & Quality' },
+  { href: '/machining-facilities', label: 'Facilities', children: facilities },
   { href: '/about', label: 'About' },
-] as const
+  { href: '/careers', label: 'Careers' },
+]
+
+/** Every page in the menus, with the Facilities pages listed one by one. */
+export const navigationPages: readonly { href: string; label: string }[] = navigation.flatMap((item) =>
+  item.children ? item.children.map(({ href, label }) => ({ href, label })) : [{ href: item.href, label: item.label }],
+)
 
 export const primaryAction = { href: '/contact', label: 'Request a Quote' } as const
 
@@ -113,6 +154,25 @@ export function yearsSinceIncorporation(now = new Date()): number {
   if (!anniversaryPassed) years -= 1
   return years
 }
+
+/** Machine counts, set here once and shown on every page (December 2026 review). */
+export const machineFigures = {
+  cncTurning: 20,
+  vmc: 8,
+  /** All machines in-house, as Rotadyne states it. */
+  total: '60+',
+} as const
+
+/** Industries served, from the applications named on the Components page. */
+export const industries = [
+  'Diesel engines',
+  'Fuel-injection systems',
+  'Hydraulic, fuel and water pumps',
+  'Automotive suspension',
+  'BLDC and miniature motors',
+  'Microscopes and instruments',
+  'Marine',
+] as const
 
 /** Supply locations, as stated by Rotadyne (October 2026). */
 export const supply = {

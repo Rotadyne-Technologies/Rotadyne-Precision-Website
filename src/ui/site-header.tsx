@@ -3,12 +3,85 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { navigation, primaryAction } from '@/lib/site'
+import { navigation, primaryAction, type NavItem } from '@/lib/site'
 import { Wordmark } from './wordmark'
 import styles from './site-header.module.css'
 
 function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+const inGroup = (pathname: string, item: NavItem) =>
+  item.children ? item.children.some((child) => isCurrent(pathname, child.href)) : isCurrent(pathname, item.href)
+
+/** A menu item with a small menu of its own pages (Facilities), opened by click or keyboard. */
+function SubMenu({ item, pathname }: { item: NavItem & { children: NonNullable<NavItem['children']> }; pathname: string }) {
+  const [open, setOpen] = useState(false)
+  const [openedOn, setOpenedOn] = useState(pathname)
+  const listId = useId()
+  const rootRef = useRef<HTMLLIElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  if (open && openedOn !== pathname) setOpen(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        buttonRef.current?.focus()
+      }
+    }
+    const onFocus = (event: FocusEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('focusin', onFocus)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('focusin', onFocus)
+    }
+  }, [open])
+
+  return (
+    <li ref={rootRef} className={styles.group}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={styles.link}
+        aria-expanded={open}
+        aria-controls={listId}
+        data-current={inGroup(pathname, item) ? 'true' : undefined}
+        onClick={() => {
+          setOpenedOn(pathname)
+          setOpen((value) => !value)
+        }}
+      >
+        {item.label}
+        <span className={styles.caret} aria-hidden="true" />
+      </button>
+      <ul id={listId} className={styles.subMenu} hidden={!open}>
+        {item.children.map((child) => (
+          <li key={child.href}>
+            <Link
+              href={child.href}
+              className={styles.subLink}
+              aria-current={isCurrent(pathname, child.href) ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              <span className={styles.subLabel}>{child.label}</span>
+              <span className={styles.subNote}>{child.note}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  )
 }
 
 export function SiteHeader() {
@@ -63,17 +136,21 @@ export function SiteHeader() {
 
         <nav className={styles.nav} aria-label="Main">
           <ul className={styles.links}>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={styles.link}
-                  aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) =>
+              item.children ? (
+                <SubMenu key={item.label} item={{ ...item, children: item.children }} pathname={pathname} />
+              ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={styles.link}
+                    aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
           <Link href={primaryAction.href} className={`button button--quiet ${styles.cta}`}>
             {primaryAction.label}
@@ -103,17 +180,36 @@ export function SiteHeader() {
                 Home
               </Link>
             </li>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={styles.panelLink}
-                  aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) =>
+              item.children ? (
+                <li key={item.label}>
+                  <span className={styles.panelGroup}>{item.label}</span>
+                  <ul className={styles.panelSub}>
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          className={`${styles.panelLink} ${styles.panelSubLink}`}
+                          aria-current={isCurrent(pathname, child.href) ? 'page' : undefined}
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={styles.panelLink}
+                    aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
           <Link href={primaryAction.href} className={`button ${styles.panelCta}`}>
             {primaryAction.label}

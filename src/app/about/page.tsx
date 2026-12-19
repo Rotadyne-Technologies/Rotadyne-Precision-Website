@@ -8,7 +8,6 @@ import { RegionMap, WorldSupplyMap } from '@/ui/map/supply-map'
 import { PageTransition } from '@/ui/page-transition'
 import { PhotoSlot } from '@/ui/photo-slot'
 import { CompanyValues } from '@/ui/values/company-values'
-import { YearsSince } from '@/ui/current-year'
 import s from '../inner.module.css'
 
 export const metadata: Metadata = {
@@ -22,7 +21,6 @@ const list = (items: readonly string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : (items[0] ?? '')
 
 export default function AboutPage() {
-  const builtIn = new Date().getFullYear()
   return (
     <PageTransition>
       <main id="main" tabIndex={-1}>
@@ -31,7 +29,7 @@ export default function AboutPage() {
           lead={
             <>
               A precision engineering company in Miraj, established in {company.establishedYear} and part of the{' '}
-              {company.group}: <YearsSince builtIn={builtIn} /> years of making parts to drawing.
+              {company.group}, making parts to drawing since {company.establishedYear}.
             </>
           }
           aside={
@@ -57,7 +55,7 @@ export default function AboutPage() {
                 machined plates, supplied singly or as subassemblies.
               </p>
               <p>
-                The works is in Miraj, 240&nbsp;km south of Pune. The quality management system is certified by{' '}
+                Both works units are in Miraj, 240&nbsp;km south of Pune. The quality management system is certified by{' '}
                 {certification.body} to {certification.primary.standard} and {certification.also[0]?.standard}, and
                 the company has supplied multinational companies for more than 40 years.
               </p>

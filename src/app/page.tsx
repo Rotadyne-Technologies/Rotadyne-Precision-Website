@@ -282,7 +282,9 @@ export default function HomePage() {
                 <ul className={s.machineList}>
                   <li>{machineFigures.total} machines in-house</li>
                   <li>{machineFigures.cncTurning} CNC turning centres</li>
-                  <li>{machineFigures.vmc} vertical machining centres, with 4th-axis work</li>
+                  <li>
+                    {machineFigures.vmc} vertical machining centres, {machineFigures.vmcFourthAxis} of them with a 4th axis
+                  </li>
                   <li>
                     {(machineCount('CNC 3-axis cylindrical') ?? 0) + (machineCount('Hydraulic cylindrical') ?? 0)}{' '}
                     cylindrical grinders, {machineCount('CNC 3-axis cylindrical')} of them CNC with in-process gauging
@@ -378,7 +380,7 @@ export default function HomePage() {
               <p>
                 Rotadyne was established in Miraj in {company.establishedYear} by {company.founder}, and incorporated
                 on 18&nbsp;March&nbsp;{company.incorporatedYear}. It is part of the {company.group}, and has made
-                precision parts for <YearsSince builtIn={builtIn} /> years.
+                precision parts since {company.establishedYear}.
               </p>
               <Link href="/about" className="link">
                 About Rotadyne

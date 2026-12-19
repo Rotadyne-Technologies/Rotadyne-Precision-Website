@@ -42,7 +42,7 @@ export const operations: readonly Operation[] = [
     id: 'op-hobbing',
     feature: 'hobbing',
     name: 'Hobbing',
-    machines: 'Hobbing machines',
+    machines: 'Gear hobbing machine',
     makes: 'Splines and gear forms',
     note: 'The hob generates the tooth form along the shaft in one continuous cut.',
   },
@@ -129,7 +129,7 @@ export const componentFamilies: readonly ComponentFamily[] = [
     name: 'Fuel-injection system components',
     summary: 'Injector components, fuel manifolds and fuel connectors, supplied ready to assemble.',
     detail:
-      'Threads are cut to standard, with flat and slot milling, precision boring and nitriding as the part requires.',
+      'Threads are cut to standard, with flat and slot milling, precision boring, and nitriding through approved partners, as the part requires.',
     features: ['Injector components', 'Fuel manifolds', 'Fuel connectors', 'Threads conforming to standards'],
     photo: 'partFuelConnector',
     photoAlt: 'A machined fuel connector block with two ports',
@@ -208,7 +208,7 @@ export type Machine = { name: string; capacity: string; count?: number }
 export const machines: readonly Machine[] = [
   { name: 'CNC turning centres', capacity: 'Turning up to Ø 343 mm (13.5 in), 508 mm (20 in) long', count: machineFigures.cncTurning },
   {
-    name: 'Vertical machining centres, with 4th-axis work',
+    name: `Vertical machining centres, ${machineFigures.vmcFourthAxis} with a 4th axis`,
     capacity: 'Table 889 × 610 mm; travel 813 × 457 × 508 mm',
     count: machineFigures.vmc,
   },
@@ -224,7 +224,7 @@ export const machines: readonly Machine[] = [
   },
   { name: 'Surface grinder', capacity: 'Table 356 × 610 mm', count: 1 },
   { name: 'Sliding-head CNC lathes, Tsugami and Citizen, with bar feeders', capacity: 'Bar up to 20 and 25 mm', count: 2 },
-  { name: 'Gear hobbing machine, for external splines', capacity: 'Up to Ø 350 mm, module 4' },
+  { name: 'Gear hobbing machine, for external splines', capacity: 'Up to Ø 350 mm, module 4', count: 1 },
   { name: 'Deep-hole drilling machine', capacity: 'Holes Ø 2 to 8 mm in parts up to 400 mm long', count: 1 },
   { name: 'Internal broaching machine', capacity: 'Internal splines and teeth', count: 1 },
   { name: 'Milling machines', capacity: 'Table traverse 610 × 305 mm', count: 3 },
@@ -232,7 +232,7 @@ export const machines: readonly Machine[] = [
   { name: 'Centre lathes', capacity: 'Various sizes', count: 6 },
   { name: 'Radial and pillar drilling machines', capacity: 'Various capacities', count: 4 },
   { name: 'Band saws', capacity: 'Various capacities', count: 3 },
-  { name: 'Automatic facing and centring machines', capacity: 'Both shaft ends faced and centre-drilled' },
+  { name: 'Automatic facing and centring machines', capacity: 'Both shaft ends faced and centre-drilled', count: 1 },
 ]
 
 export const processes = [

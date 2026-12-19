@@ -3,16 +3,19 @@ import Link from 'next/link'
 import { depths, photos } from '@/assets/photos'
 import { company } from '@/lib/site'
 import { IntroFacts, PageIntro } from '@/ui/blocks'
-import { Draft } from '@/ui/draft'
 import { PageTransition } from '@/ui/page-transition'
 import { PhotoSlot } from '@/ui/photo-slot'
 import s from '../inner.module.css'
 
 export const metadata: Metadata = {
   title: 'Careers',
-  description: 'Careers at Rotadyne Precision Engineering in Miraj, India. There are no job listings at the moment.',
+  description:
+    'Careers at Rotadyne Precision Engineering in Miraj, India. Machinists, setters, programmers and quality inspectors can send their CV.',
   alternates: { canonical: '/careers' },
 }
+
+/** Where CVs go, as given by Rotadyne (December 2026). */
+const careersEmail = 'hrdeptrpepl@gmail.com'
 
 export default function CareersPage() {
   const a = company.address
@@ -21,7 +24,14 @@ export default function CareersPage() {
       <main id="main" tabIndex={-1}>
         <PageIntro
           title="Careers"
-          lead="No job listings at the moment. When a position opens, we will list it here."
+          lead={
+            <>
+              We are always glad to hear from machinists, setters, programmers and quality inspectors. Send your CV to{' '}
+              <a className="link" href={`mailto:${careersEmail}`}>
+                {careersEmail}
+              </a>
+            </>
+          }
           aside={
             <IntroFacts
               facts={[
@@ -42,7 +52,6 @@ export default function CareersPage() {
               <p>
                 {company.people} people work at Rotadyne, at two units in {a.locality}.
               </p>
-              <Draft>say whether Rotadyne accepts CVs while nothing is listed, and where to send them.</Draft>
               <Link href="/about" className={`link ${s.strongLink}`}>
                 More about Rotadyne
               </Link>

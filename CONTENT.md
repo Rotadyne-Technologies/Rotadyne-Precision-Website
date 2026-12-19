@@ -25,13 +25,14 @@ a yellow **Draft** note instead of invented content. Checked October 2026.
 | Name on the site: Rotadyne Precision Engineering | Given by Rotadyne |
 | Registered name Rotadyne Precision Engineering Private Limited; CIN U28932MH1968PTC013963; incorporated 18 March 1968 | Registry |
 | "Precision machining since 1967"; "We manufacture precision machined components and subassemblies to customer drawings, and deliver them finished and inspected to automotive, industrial and marine customers in India and abroad." | Rotadyne's website review, December 2026 |
-| Established 1967. Years of experience (59 in 2026) count from 1967, worked out in the visitor's browser, so the count turns to 60 on 1 January 2027 without publishing again; a "60 years of precision machining, 1967–2027" note shows on Home only in 2027. The 1968 incorporation is shown beside it in the footer and on About | Given by Rotadyne; registry |
+| Established 1967. Running text says "since 1967". The Home figure for years of precision manufacturing is worked out in the visitor's browser, so it turns to 60 on 1 January 2027 without publishing again; a "60 years of precision machining, 1967–2027" note shows on Home only in 2027. The 1968 incorporation is shown beside it in the footer and on About | Given by Rotadyne; registry |
 | Founded in Miraj by Govind Marathe; part of the Marathe Group of Companies | Public listings; presentation. **Confirm** how the founder's name should be written |
 | Vision, mission and five values | Presentation, reworded for the site (see below) |
 | Directors: Sourabh Marathe, CEO and Managing Director; Chandrashekhar Marathe, Director; their education and experience | Presentation, "Director's Introduction". The registry lists Arvind Govind Marathe and Sourabh Sanjay Marathe as directors: **confirm** the names and titles to publish |
 | Around 200 people, with no breakdown | Rotadyne's website review, December 2026 |
+| Careers: CVs to hrdeptrpepl@gmail.com, from machinists, setters, programmers and quality inspectors | Rotadyne's website check, December 2026 |
 | Works: 30,000 sq ft shop floor and a 4,000 sq ft office building, on 170,000 sq ft of company land with five more buildings of 10,000 sq ft each | Presentation |
-| 60+ machines in-house, including 20 CNC turning centres and 8 VMCs with 4th-axis work; other counts as in the presentation. The flat and slot milling machines are no longer called "built in-house", and there is no in-house tool room. **Confirm** how many VMCs have a 4th axis, and the machines that make up 60+ (the table's counted rows total 56, plus hobbing and the facing and centring machines, which have no count) | Rotadyne's website review, December 2026; presentation |
+| 60+ machines in-house, including 20 CNC turning centres and 8 VMCs, 5 of them with a 4th axis; one gear hobbing machine and one automatic facing and centring machine; other counts as in the presentation. The numbered rows total 57; the machines not listed make up 60+. The flat and slot milling machines are no longer called "built in-house", and there is no in-house tool room. Heat treatment, plating, anodising and nitriding are done by approved partners | Rotadyne's website reviews, December 2026; presentation |
 | Figures: grinding to ±0.0025 mm, turning to ±0.005 mm, roundness and straightness under 1.5 µm, 0.4 µm Ra, GD&T within 10 µm, parts from 4 g to 98 kg | Presentation |
 | Inspection and testing equipment: CMM Coord3 Ares with Renishaw MH20i, Mitutoyo Contracer CV-2100 M, vision measuring, shadow projector, skidded and skidless roughness, height masters, air gauges, superficial hardness, crack detection, and the in-house Millipore and metallurgical labs. The gauges list and the list of reports were removed | Rotadyne's website review, December 2026 |
 | Component families, the parts in the gallery and their features | Presentation; rotadynetools.com |
@@ -95,7 +96,7 @@ Still wanted:
 | --- | --- |
 | Home | A film of angular CNC grinding at the works: 10 to 20 seconds, landscape, MP4, no sound needed. An animated drawing stands in for it until then. README.md explains how to add it |
 | Every page | Full-size originals of the presentation photographs. Those taken from the PDF are small (most are under 1,000 pixels wide) and look soft on large screens |
-| Inspection facilities | A sharper photograph of the metallurgical lab, without the glow filter. The one from the review notes is used for now |
+| Inspection facilities | The metallurgical lab photo is the revised one from the December 2026 check; a new photo taken in daylight would look better |
 
 ## Found but not published
 

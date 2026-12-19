@@ -159,6 +159,8 @@ export function yearsSinceIncorporation(now = new Date()): number {
 export const machineFigures = {
   cncTurning: 20,
   vmc: 8,
+  /** Of the VMCs, those with a 4th axis. */
+  vmcFourthAxis: 5,
   /** All machines in-house, as Rotadyne states it. */
   total: '60+',
 } as const
